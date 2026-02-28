@@ -9,40 +9,61 @@ def move_and_click(x, y):
 
 def tone_manage():
     os.system("cls || clear")
-    print("TONE MANAGER: Press (/) to change to 'distortion' or (0) to change to 'clean'")
-    print("Press (l) to close")
+    print("TONE MANAGER: Press (d) to change to 'distortion', (h) to change to 'clean', (k) to change to 'wah' and (z) to open tuner")
+    print("Press (1) to go back to menu")
+    def message():
+        os.system("cls || clear")
+        print("TONE MANAGER: Press (d) to change to 'distortion', (h) to change to 'clean', (k) to change to 'wah' and (z) to open tuner")
+        print("Press (1) to go back to menu")
     while True:
-        if keyboard.is_pressed("/"):
-            move_and_click(330, 375)
-            print("DISTORTION\n")
-        elif keyboard.is_pressed("0"):
-            move_and_click(330, 1050)
-            print("clean\n")
-        elif keyboard.is_pressed("l"):
-            print("Closing Program...")
-            mainMenu()
+        if keyboard.is_pressed("d"):
+            move_and_click(300, 255)
+            message()
+            print("DISTORTION")
+        elif keyboard.is_pressed("h"):
+            move_and_click(300, 350)
+            message()
+            print("CLEAN")
+        elif keyboard.is_pressed("k"):
+            wahwah()
+        elif keyboard.is_pressed("z"):
+            move_and_click(425, 100) #tuner
+            move_and_click(650, 100) #mute
+            message()
+            print("TUNING...\nPress (z) to exit tuner")
+            keyboard.wait("z")
+            move_and_click(425, 100) #turn off tuner
+            move_and_click(650, 100) #unmute
+            message()
+        elif keyboard.is_pressed("1"):
+            print("Returning...")
+            time.sleep(0.2)
+            menu()
+
+
 def wahwah():
     #wah initializer
     os.system("cls || clear")
+    move_and_click(460, 260) #turns on wah
     pag.moveTo(500, 500)
     time.sleep(0.2)
-    print("WAHWAH: Press (+) to move pedal forward, release to return to original state.")
+    pag.mouseDown() #mouse is locked
+
+    print("WAHWAH: Press (l) to move pedal forward, release to return to original state.")
     print("NOTE: Left Mouse Button and Mouse are locked, click to release LMB and L to return")
-    print("Press (l) to close, may need to press multiple times")
+    print("Press (k) to close")
     while True:
-        while keyboard.is_pressed("+"):
-            pag.mouseDown()
-            time.sleep(0.01)
-            pag.moveTo(500, 340)
+        while keyboard.is_pressed("l"):
+            pag.moveTo(500, 250)
         
         pag.moveTo(500, 500)
-        pag.mouseUp()
-        
-        if keyboard.is_pressed("-"):
-            move_and_click(450, 269)
-        if keyboard.is_pressed("l"):
+
+        if keyboard.is_pressed("k"):
             print("Closing Program...")
-            mainMenu()
+            pag.mouseUp()
+            time.sleep(0.01)
+            move_and_click(460, 260)
+            tone_manage()
 
 def how_it_works():
     os.system("cls || clear")
@@ -56,50 +77,37 @@ def how_it_works():
     print("Thank you!!!")
     print("-Preston Caylor\n")
     
-    print("Press (q) to return to menu...")
-    keyboard.wait("q")
-    mainMenu()
+    print("Press (h) to return to menu...")
+    keyboard.wait("h")
+    time.sleep(0.2)
+    menu()
 
-def mainMenu():
+def menu():
     os.system("cls || clear")
-
-    #Main Menu
-    print("KEYBOARD GUITAR PEDAL")
-    print("1: Tone Manager")
-    print("2: WAHWAH")
-    print("3: Exit Program")
-    print("4: How this program works")
-    print("\nIf this is your first time using this program, PLEASE PRESS 4!\n")
-    try:
-        option = int(input("Which part of pedal:"))
-
-        #Tone manager
-        if option == 1:
+    print("KEYBOARD GUITAR PEDAL V0.2 - By: Preston Caylor")
+    print("Press (t) for tone manager\nPress (h) for how it works\nPress (q) to quit\nPress (u) for update log)")
+    while True:
+        if keyboard.is_pressed("t"):
             tone_manage()
-        
-        #Wah pedal
-        elif option == 2:
-            wahwah()
-        
-        #exit
-        elif option == 3:
-            os.system("cls || clear")
-            print("Thank you for trying Keyboard Guitar Pedal V0.1!")
-            print("-Preston Caylor 2026")
-            print("\nExiting in 5 seconds.....")
-            time.sleep(5)
-            os.system("cls || clear")
-            return False
-        
-        elif option == 4:
+        elif keyboard.is_pressed("h"):
             how_it_works()
+        elif keyboard.is_pressed("u"):
+            update_log()
+        elif keyboard.is_pressed("q"):
+            print("THANK YOU FOR TRYING MY PROGRAM!!!")
+            print("Closing Program...")
+            exit()
 
-    except:
-        print("Invalid input, please try again!")
-        time.sleep(3)
-        mainMenu()
+def update_log():
+    os.system("cls || clear")
+    print("UPDATE LOG:\nV0.1: Initial Release" \
+    "\nV0.2: Added some extra features like a menu and an update log so you guys can see what I have been working on. Also fixed some bugs in the WAHWAH pedal such as being able to turn it on and off and adding a tuner!")
+    print("\nPress (h) to return to menu...")
+    keyboard.wait("h")
+    time.sleep(0.2)
+    menu()
+
 
 def main():
-    mainMenu()
-
+    menu()
 main()
